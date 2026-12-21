@@ -4,6 +4,16 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 const nextConfig = (phase: string): NextConfig => ({
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
   poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: '/join',
+        headers: [
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return {
       fallback: [

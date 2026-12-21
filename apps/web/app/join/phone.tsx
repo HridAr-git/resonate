@@ -10,6 +10,7 @@ import {
   type OnboardingStatus,
 } from '@resonate/shared';
 import { api, json } from './client';
+import { ProfileFlow } from './profile';
 
 type Turnstile = {
   render(
@@ -126,6 +127,7 @@ export function PhoneFlow() {
         <p role="status">Loading…</p>
       </main>
     );
+  if (stage === 'PROFILE') return <ProfileFlow onComplete={setStage} />;
   if (stage !== 'phone' && stage !== 'otp') {
     return (
       <main className="flow">

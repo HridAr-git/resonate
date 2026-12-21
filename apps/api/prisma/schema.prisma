@@ -22,6 +22,9 @@ model User {
   phone            PhoneIdentity?
   sessions         Session[]
   audit            AuditLog[]
+  profile          Profile?
+  photos           Photo[]
+  consents         ConsentRecord[]
 }
 
 model PhoneIdentity {
@@ -82,4 +85,41 @@ model AuditLog {
   createdAt DateTime @default(now())
 
   @@index([userId, createdAt])
+}
+
+model Profile {
+  userId          String @id @db.Uuid
+  user            User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  data            Json
+  birthCiphertext String?
+  step            Int    @default(0)
+}
+
+enum PhotoStatus {
+  PENDING
+  PROCESSING
+  READY
+}
+
+model Photo {
+  id        String      @id @db.Uuid
+  userId    String      @db.Uuid
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status    PhotoStatus @default(PENDING)
+  position  Int
+  mime      String
+  bytes     Int
+  createdAt DateTime    @default(now())
+
+  @@index([userId, status, position])
+}
+
+model ConsentRecord {
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  version   String
+  createdAt DateTime @default(now())
+
+  @@id([userId, kind, version])
 }

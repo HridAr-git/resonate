@@ -1,6 +1,10 @@
 'use client';
 
-export async function api<T>(path: string, schema: { parse(input: unknown): T }, init?: RequestInit) {
+export async function api<T>(
+  path: string,
+  schema: { parse(input: unknown): T },
+  init?: RequestInit,
+) {
   const response = await fetch('/api/v1/' + path, {
     ...init,
     credentials: 'same-origin',

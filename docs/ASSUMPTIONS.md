@@ -21,3 +21,10 @@
 - OTP requests use a sliding database-backed limit per phone, device, and IP. One-time codes are HMAC-protected, expire in five minutes, and are consumed atomically. Session rotation uses the same site cookie and tracks spent tokens until the session is removed.
 - Production requires Twilio Verify custom codes on the service and Cloudflare Turnstile. The application verifies its own code and treats Twilio as the delivery provider. Credentials are supplied through the environment. [Twilio Verify](https://www.twilio.com/docs/verify/api/verification) · [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/get-started/)
 - `TRUSTED_PROXY` must name only the actual ingress address or subnet when forwarding client IPs. It is disabled by default. SQL ownership and retention jobs are later hardening tasks.
+
+## Profile and photos
+
+- Location uses a small in-app city catalog. Geolocation is opt-in and coordinates stay in the browser. The server receives only the selected city ID. Distance display belongs to matching.
+- The default mock stores images under the ignored `.local` directory. An optional private S3-compatible bucket receives constrained signed PUTs. Configure the bucket's CORS for the exact web origin, block public access, and expire abandoned incoming objects on the storage side.
+- Photo processing accepts single-frame JPEG, PNG, and WebP, bounds pixel count, re-encodes to two JPEG sizes, and strips metadata. Production moderation uses Rekognition and fails closed on service errors. The dev mock accepts valid test photos. [AWS signed uploads](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/javascript_s3_code_examples.html) · [Sharp metadata handling](https://sharp.pixelplumbing.com/api-output/)
+- Prototype terms and privacy acceptance are tracked by version. Production wording and consent flows require review before launch.

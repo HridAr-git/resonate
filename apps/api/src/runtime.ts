@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { PrismaClient } from './generated/prisma/client';
 import { Vault } from './security';
 import { ConsoleSmsProvider, TwilioVerifyProvider, type SmsProvider } from './sms';
+import { photoProviders, type ModerationProvider, type PhotoStorage } from './photo-storage';
 
 export const RUNTIME = Symbol('runtime');
 
@@ -48,6 +49,8 @@ export type Runtime = {
   siteKey: string | null;
   trustedProxy: string | false;
   checkBot: (token?: string) => Promise<boolean>;
+  storage: PhotoStorage;
+  moderation: ModerationProvider;
 };
 
 const secret = () => randomBytes(32).toString('base64url');
@@ -100,6 +103,7 @@ export function createRuntime(env: NodeJS.ProcessEnv): Runtime {
     : { [APP_KEY_ID]: keys!.encryption };
   const vault = new Vault(APP_KEY_ID, keyring, AUTH_HMAC_KEY ?? keys!.auth);
   return {
+    ...photoProviders(env),
     config,
     vault,
     db: DATABASE_URL

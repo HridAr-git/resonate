@@ -31,7 +31,7 @@ it.runIf(enabled)(
           method: 'POST',
           url: '/api/v1/auth/' + path,
           payload,
-        headers: cookie ? { origin: requestOrigin, cookie } : { origin: requestOrigin },
+          headers: cookie ? { origin: requestOrigin, cookie } : { origin: requestOrigin },
         });
       const get = (path: string, cookie: string) =>
         server.inject({ method: 'GET', url: '/api/v1/auth/' + path, headers: { cookie } });

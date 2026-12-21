@@ -2,10 +2,11 @@ import 'reflect-metadata';
 import { Controller, Get, Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
-import { healthResponseSchema, type HealthResponse } from '@resonate/shared';
+import { healthResponseSchema, maxPhotoBytes, type HealthResponse } from '@resonate/shared';
 import fastifyCookie from '@fastify/cookie';
 import { AuthController } from './auth';
 import { createRuntime, RUNTIME, type Runtime } from './runtime';
+import { ProfileController } from './profile';
 
 @Controller('health')
 class HealthController {
@@ -17,7 +18,7 @@ class HealthController {
 
 export async function createApp(runtime: Runtime = createRuntime({ NODE_ENV: 'test' })) {
   @Module({
-    controllers: [HealthController, AuthController],
+    controllers: [HealthController, AuthController, ProfileController],
     providers: [{ provide: RUNTIME, useValue: runtime }],
   })
   class AppModule {}
@@ -45,6 +46,13 @@ export async function createApp(runtime: Runtime = createRuntime({ NODE_ENV: 'te
     logger: false,
   });
   await app.register(fastifyCookie);
+  adapter
+    .getInstance()
+    .addContentTypeParser(
+      ['image/jpeg', 'image/png', 'image/webp'],
+      { parseAs: 'buffer', bodyLimit: maxPhotoBytes },
+      (_req, body, done) => done(null, body),
+    );
   adapter.getInstance().addHook('onRequest', async (req, reply) => {
     reply.header('X-Content-Type-Options', 'nosniff');
     reply.header('Referrer-Policy', 'no-referrer');
