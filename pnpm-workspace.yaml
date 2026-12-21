@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+overrides:
+  next>postcss: ^8.5.18
+allowBuilds:
+  '@nestjs/core': false
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

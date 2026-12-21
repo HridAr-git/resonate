@@ -1,0 +1,27 @@
+{
+  "name": "@resonate/web",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "build": "node --env-file-if-exists=../../.env node_modules/next/dist/bin/next build",
+    "dev": "node --env-file-if-exists=../../.env scripts/dev.mjs",
+    "start": "node --env-file-if-exists=../../.env node_modules/next/dist/bin/next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/instrument-serif": "^5.2.0",
+    "@resonate/shared": "workspace:*",
+    "lucide-react": "^0.577.0",
+    "next": "^15.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

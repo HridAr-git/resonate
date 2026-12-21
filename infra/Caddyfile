@@ -1,0 +1,23 @@
+{
+	skip_install_trust
+}
+
+http://localhost {
+	redir https://localhost:8443{uri} 308
+}
+
+https://localhost {
+	tls internal
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+	@api path /api /api/* /socket.io /socket.io/*
+	handle @api {
+		reverse_proxy host.docker.internal:{$API_PORT:3001}
+	}
+	handle {
+		reverse_proxy host.docker.internal:3000
+	}
+}

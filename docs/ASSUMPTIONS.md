@@ -1,0 +1,17 @@
+# Resonate build assumptions
+
+## Foundation
+
+- The project begins with a working public preview and API liveness check. Onboarding, authentication, matching, and messaging require later phases. The preview makes no external network requests for fonts or imagery.
+- `APP_NAME` defaults to Resonate. Round cadence defaults to 24 hours, with a minimum of 20 music items. The API validates these values at startup. The scheduler and music importer will consume them when implemented.
+- Next.js remains on the requested 15.x line, with React 19. Its published maintenance window for security releases currently ends January 31, 2027. Plan an upgrade before that boundary. [Next.js support policy](https://nextjs.org/support-policy)
+- Local development has two entry points. The direct web listener can forward API requests on the same origin. Caddy supplies a local HTTPS origin for the eventual secure-cookie and camera flows. Loopback is the default without a root environment file.
+- Phase 1 has no third-party provider adapters. Confirm official capabilities, quotas, and account requirements at the start of each integration phase.
+
+## Decisions for upcoming phases
+
+- Server-side onboarding state controls access to each step. Demo face verification and dev SMS must have explicit production guards.
+- Treat a user's first keep action as an awaiting-reciprocity substate of an active conversation. The participant retains chat access through that substate. When both keep, transition to ongoing. Preserve the first action for audit and make all mutations idempotent.
+- Only expire matches with zero messages at the round boundary. A pair with messages remains active until a terminal action or both participants keep it.
+- Validate round assignment and forbidden rematches using database constraints and transaction boundaries. A worker being retried must not assign a second partner or create a duplicate round.
+- Specify vendor data retention and approval requirements before using real music accounts, SMS, or biometric services.
