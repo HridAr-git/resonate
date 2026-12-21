@@ -128,6 +128,16 @@ export function PhoneFlow() {
       </main>
     );
   if (stage === 'PROFILE') return <ProfileFlow onComplete={setStage} />;
+  if (stage === 'FACE')
+    return (
+      <main className="flow">
+        <h1>One quick face check.</h1>
+        <p>Verify that your profile photos are yours before you connect your music.</p>
+        <a className="button-link" href="/join/face">
+          Continue to face check
+        </a>
+      </main>
+    );
   if (stage !== 'phone' && stage !== 'otp') {
     return (
       <main className="flow">

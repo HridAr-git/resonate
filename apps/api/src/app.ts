@@ -7,6 +7,7 @@ import fastifyCookie from '@fastify/cookie';
 import { AuthController } from './auth';
 import { createRuntime, RUNTIME, type Runtime } from './runtime';
 import { ProfileController } from './profile';
+import { FaceController } from './face';
 
 @Controller('health')
 class HealthController {
@@ -18,7 +19,7 @@ class HealthController {
 
 export async function createApp(runtime: Runtime = createRuntime({ NODE_ENV: 'test' })) {
   @Module({
-    controllers: [HealthController, AuthController, ProfileController],
+    controllers: [HealthController, AuthController, ProfileController, FaceController],
     providers: [{ provide: RUNTIME, useValue: runtime }],
   })
   class AppModule {}

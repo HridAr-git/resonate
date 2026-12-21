@@ -25,6 +25,8 @@ model User {
   profile          Profile?
   photos           Photo[]
   consents         ConsentRecord[]
+  faceAttempts     FaceAttempt[]
+  faceVerification FaceVerification?
 }
 
 model PhoneIdentity {
@@ -122,4 +124,23 @@ model ConsentRecord {
   createdAt DateTime @default(now())
 
   @@id([userId, kind, version])
+}
+
+model FaceAttempt {
+  id          String   @id @db.Uuid
+  userId      String   @db.Uuid
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider    String
+  session     String?
+  processingAt DateTime?
+  expiresAt   DateTime
+}
+
+model FaceVerification {
+  userId           String   @id @db.Uuid
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status           String
+  provider         String
+  confidenceBucket String
+  checkedAt        DateTime
 }

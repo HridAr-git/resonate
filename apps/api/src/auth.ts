@@ -1,4 +1,5 @@
 import { randomInt } from 'node:crypto';
+import { setTimeout } from 'node:timers/promises';
 import {
   BadRequestException,
   Body,
@@ -59,10 +60,15 @@ export async function atomic<T>(
 ) {
   for (let attempt = 0; ; attempt++) {
     try {
-      return await db.$transaction(action, { isolationLevel: 'Serializable' });
+      return await db.$transaction(action, {
+        isolationLevel: 'Serializable',
+        maxWait: 5000,
+        timeout: 10_000,
+      });
     } catch (error) {
       const code = (error as { code?: string }).code;
-      if (attempt >= 3 || (code !== 'P2034' && code !== 'P2002')) throw error;
+      if (attempt >= 5 || (code !== 'P2034' && code !== 'P2002' && code !== 'P2028')) throw error;
+      await setTimeout(15 * 2 ** attempt + randomInt(30));
     }
   }
 }

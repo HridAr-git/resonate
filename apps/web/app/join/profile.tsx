@@ -462,7 +462,7 @@ export function ProfileFlow({ onComplete }: { onComplete: (status: OnboardingSta
                   dragged.current = null;
                 }}
               >
-                <img src={photo.url} alt={`Profile photo ${index + 1}`} />
+                <img src={photo.url} alt={`Profile preview ${index + 1}`} />
                 <div>
                   <button
                     type="button"
