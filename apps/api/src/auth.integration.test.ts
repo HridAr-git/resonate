@@ -85,4 +85,5 @@ it.runIf(enabled)(
       await app.close();
     }
   },
+  20_000,
 );

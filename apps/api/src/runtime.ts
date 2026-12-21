@@ -9,6 +9,7 @@ import { Vault } from './security';
 import { ConsoleSmsProvider, TwilioVerifyProvider, type SmsProvider } from './sms';
 import { photoProviders, type ModerationProvider, type PhotoStorage } from './photo-storage';
 import { faceProvider, type FaceVerificationProvider } from './face-provider';
+import { musicSettings, type MusicSettings } from './music/settings';
 
 export const RUNTIME = Symbol('runtime');
 
@@ -54,6 +55,7 @@ export type Runtime = {
   moderation: ModerationProvider;
   face: FaceVerificationProvider;
   supportEmail: string | null;
+  music: MusicSettings;
 };
 
 const secret = () => randomBytes(32).toString('base64url');
@@ -109,6 +111,7 @@ export function createRuntime(env: NodeJS.ProcessEnv): Runtime {
     ...photoProviders(env),
     face: faceProvider(env),
     supportEmail: z.email().safeParse(env.SUPPORT_EMAIL).data ?? null,
+    music: musicSettings(env),
     config,
     vault,
     db: DATABASE_URL

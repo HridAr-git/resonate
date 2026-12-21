@@ -27,6 +27,10 @@ model User {
   consents         ConsentRecord[]
   faceAttempts     FaceAttempt[]
   faceVerification FaceVerification?
+  musicAccounts    MusicAccount[]
+  musicAuth        MusicAuthorization[]
+  taste            TasteProfile?
+  hiddenItems      HiddenMusicItem[]
 }
 
 model PhoneIdentity {
@@ -143,4 +147,66 @@ model FaceVerification {
   provider         String
   confidenceBucket String
   checkedAt        DateTime
+}
+
+enum MusicProviderName {
+  DEMO
+  SPOTIFY
+  YOUTUBE
+  LASTFM
+  APPLE
+}
+
+enum MusicSyncStatus {
+  QUEUED
+  READY
+  PARTIAL
+  REAUTH
+  ERROR
+}
+
+model MusicAccount {
+  id            String            @id @db.Uuid
+  userId        String            @db.Uuid
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider      MusicProviderName
+  credential    String
+  revision      Int               @default(0)
+  snapshot      Json?
+  status        MusicSyncStatus   @default(QUEUED)
+  lastSyncAt    DateTime?
+  nextSyncAt    DateTime          @default(now())
+
+  @@unique([userId, provider])
+  @@index([nextSyncAt, status])
+}
+
+model MusicAuthorization {
+  stateHash   String            @id
+  userId      String            @db.Uuid
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessionId   String            @db.Uuid
+  provider    MusicProviderName
+  verifier    String
+  expiresAt   DateTime
+
+  @@index([userId, provider])
+  @@index([expiresAt])
+}
+
+model TasteProfile {
+  userId      String   @id @db.Uuid
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  data        Json
+  itemCount   Int
+  updatedAt   DateTime @updatedAt
+}
+
+model HiddenMusicItem {
+  userId   String @db.Uuid
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind     String
+  key      String
+
+  @@id([userId, kind, key])
 }

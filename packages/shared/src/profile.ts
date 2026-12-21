@@ -45,15 +45,31 @@ export const citySchema = z.enum(
 export const promptIdSchema = z.enum(
   Object.keys(prompts) as [keyof typeof prompts, ...(keyof typeof prompts)[]],
 );
+const textAnswerSchema = z.strictObject({
+  prompt: promptIdSchema,
+  answer: z.string().trim().min(1).max(149),
+});
+const trackKeySchema = z.string().regex(/^[\w-]{43}$/);
+const uniquePrompts = (answers: { prompt: string }[]) =>
+  new Set(answers.map(({ prompt }) => prompt)).size === answers.length;
 export const promptAnswersSchema = z
   .array(
-    z.strictObject({
-      prompt: promptIdSchema,
-      answer: z.string().trim().min(1).max(149),
+    textAnswerSchema.extend({
+      track: z
+        .strictObject({
+          key: trackKeySchema,
+          title: z.string().max(180),
+          artist: z.string().max(180),
+        })
+        .optional(),
     }),
   )
   .max(3)
-  .refine((answers) => new Set(answers.map(({ prompt }) => prompt)).size === answers.length);
+  .refine(uniquePrompts);
+export const promptTrackSchema = z.strictObject({
+  prompt: promptIdSchema,
+  trackKey: trackKeySchema.nullable(),
+});
 
 export const preferenceSchema = z
   .strictObject({
@@ -89,6 +105,7 @@ export const profileDataSchema = z
   .partial();
 
 export const profilePatchSchema = profileDataSchema.extend({
+  answers: z.array(textAnswerSchema).max(3).refine(uniquePrompts).optional(),
   birthDate: z.iso.date().optional(),
   step: z.number().int().min(0).max(6),
 });

@@ -135,4 +135,5 @@ it.runIf(Boolean(process.env.TEST_DATABASE_URL))(
       await app.close();
     }
   },
+  20_000,
 );

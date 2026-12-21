@@ -26,6 +26,7 @@ import {
   profileDataSchema,
   profilePatchSchema,
   profileResponseSchema,
+  promptTrackSchema,
   publicIdSchema,
   viewerSchema,
 } from '@resonate/shared';
@@ -36,6 +37,7 @@ import { access, atomic, database, validate } from './auth';
 import { photoVariant, renderPhoto, stagedPhoto } from './photo-storage';
 import { RUNTIME, type Runtime } from './runtime';
 import { equalDigest } from './security';
+import { tasteData } from './music/taste';
 
 export function ageOn(birthDate: string, today = new Date()) {
   const date = new Date(birthDate + 'T00:00:00.000Z');
@@ -83,6 +85,39 @@ function checkGrant(
 @Controller('onboarding')
 export class ProfileController {
   constructor(@Inject(RUNTIME) private readonly runtime: Runtime) {}
+
+  @Put('prompts/track')
+  @HttpCode(204)
+  async attachTrack(@Req() req: FastifyRequest, @Body() input: unknown) {
+    const { userId } = await access(this.runtime, req, ['COMPLETE']);
+    const { prompt, trackKey } = validate(promptTrackSchema, input);
+    const db = database(this.runtime);
+    await atomic(db, async (tx) => {
+      const [profile, taste] = await Promise.all([
+        tx.profile.findUnique({ where: { userId } }),
+        tx.tasteProfile.findUnique({ where: { userId } }),
+      ]);
+      const data = profileDataSchema.parse(profile?.data ?? {});
+      if (!data.answers?.some((answer) => answer.prompt === prompt))
+        throw new NotFoundException('Prompt was not found.');
+      const track =
+        trackKey && taste && tasteData.parse(taste.data).tracks.find(({ key }) => key === trackKey);
+      if (trackKey && !track)
+        throw new NotFoundException('Choose a song in your own music profile.');
+      const answers = data.answers.map((answer) =>
+        answer.prompt === prompt
+          ? {
+              prompt,
+              answer: answer.answer,
+              ...(track
+                ? { track: { key: track.key, title: track.title, artist: track.artist } }
+                : {}),
+            }
+          : answer,
+      );
+      await tx.profile.update({ where: { userId }, data: { data: { ...data, answers } } });
+    });
+  }
 
   @Get('profile')
   async view(@Req() req: FastifyRequest) {

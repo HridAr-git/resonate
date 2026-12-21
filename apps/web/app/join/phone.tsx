@@ -11,6 +11,7 @@ import {
 } from '@resonate/shared';
 import { api, json } from './client';
 import { ProfileFlow } from './profile';
+import { MusicFlow } from '../sound/sound';
 
 type Turnstile = {
   render(
@@ -138,14 +139,7 @@ export function PhoneFlow() {
         </a>
       </main>
     );
-  if (stage !== 'phone' && stage !== 'otp') {
-    return (
-      <main className="flow">
-        <h1>You’re signed in.</h1>
-        <p>Your next step is profile setup.</p>
-      </main>
-    );
-  }
+  if (stage === 'MUSIC' || stage === 'COMPLETE') return <MusicFlow />;
 
   return (
     <main className="flow">

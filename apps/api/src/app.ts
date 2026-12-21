@@ -8,6 +8,8 @@ import { AuthController } from './auth';
 import { createRuntime, RUNTIME, type Runtime } from './runtime';
 import { ProfileController } from './profile';
 import { FaceController } from './face';
+import { MusicController } from './music/controller';
+import { MUSIC, MusicService } from './music/service';
 
 @Controller('health')
 class HealthController {
@@ -18,9 +20,19 @@ class HealthController {
 }
 
 export async function createApp(runtime: Runtime = createRuntime({ NODE_ENV: 'test' })) {
+  const music = new MusicService(runtime);
   @Module({
-    controllers: [HealthController, AuthController, ProfileController, FaceController],
-    providers: [{ provide: RUNTIME, useValue: runtime }],
+    controllers: [
+      HealthController,
+      AuthController,
+      ProfileController,
+      FaceController,
+      MusicController,
+    ],
+    providers: [
+      { provide: RUNTIME, useValue: runtime },
+      { provide: MUSIC, useValue: music },
+    ],
   })
   class AppModule {}
   const adapter = new FastifyAdapter({
@@ -73,8 +85,15 @@ export async function createApp(runtime: Runtime = createRuntime({ NODE_ENV: 'te
     .getHttpAdapter()
     .getInstance()
     .addHook('onClose', async () => {
+      await music.closeJobs();
       await runtime.db?.$disconnect();
     });
+  try {
+    await music.startJobs();
+  } catch (error) {
+    await music.closeJobs();
+    throw error;
+  }
   app.setGlobalPrefix('api/v1');
   app.enableShutdownHooks();
   return app;
