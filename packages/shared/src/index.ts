@@ -1,4 +1,5 @@
 import { z } from 'zod';
+export * from './auth';
 
 const integer = (min: number, max: number) =>
   z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().min(min).max(max));

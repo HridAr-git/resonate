@@ -15,3 +15,9 @@
 - Only expire matches with zero messages at the round boundary. A pair with messages remains active until a terminal action or both participants keep it.
 - Validate round assignment and forbidden rematches using database constraints and transaction boundaries. A worker being retried must not assign a second partner or create a duplicate round.
 - Specify vendor data retention and approval requirements before using real music accounts, SMS, or biometric services.
+
+## Phone sign-in
+
+- OTP requests use a sliding database-backed limit per phone, device, and IP. One-time codes are HMAC-protected, expire in five minutes, and are consumed atomically. Session rotation uses the same site cookie and tracks spent tokens until the session is removed.
+- Production requires Twilio Verify custom codes on the service and Cloudflare Turnstile. The application verifies its own code and treats Twilio as the delivery provider. Credentials are supplied through the environment. [Twilio Verify](https://www.twilio.com/docs/verify/api/verification) · [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/get-started/)
+- `TRUSTED_PROXY` must name only the actual ingress address or subnet when forwarding client IPs. It is disabled by default. SQL ownership and retention jobs are later hardening tasks.

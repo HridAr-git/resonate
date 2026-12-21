@@ -34,7 +34,9 @@ flowchart LR
     Shared --> API
 ```
 
-The Compose stack also provides Postgres, Redis, and MinIO. The API has no database or storage dependency in this phase.
+The public preview and health check run without a database. Phone sign-in requires PostgreSQL. Set `DATABASE_URL` in `.env` to the local Postgres connection URL and run `pnpm --filter @resonate/api db:deploy` before starting the applications. No SMS credentials are needed in development. The API terminal prints the one-time code without the phone number.
+
+For the Compose proxy, use `APP_ORIGIN=https://localhost:8443`. For direct development with a local database, use `APP_ORIGIN=http://localhost:3000` and open the app through that hostname. Use the same origin throughout the sign-in flow. The development API generates local encryption and lookup keys in the ignored `.local` directory when explicit keys are absent.
 
 ## Checks
 

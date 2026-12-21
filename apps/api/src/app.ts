@@ -3,6 +3,9 @@ import { Controller, Get, Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { healthResponseSchema, type HealthResponse } from '@resonate/shared';
+import fastifyCookie from '@fastify/cookie';
+import { AuthController } from './auth';
+import { createRuntime, RUNTIME, type Runtime } from './runtime';
 
 @Controller('health')
 class HealthController {
@@ -12,13 +15,16 @@ class HealthController {
   }
 }
 
-@Module({ controllers: [HealthController] })
-class AppModule {}
-
-export async function createApp() {
+export async function createApp(runtime: Runtime = createRuntime({ NODE_ENV: 'test' })) {
+  @Module({
+    controllers: [HealthController, AuthController],
+    providers: [{ provide: RUNTIME, useValue: runtime }],
+  })
+  class AppModule {}
   const adapter = new FastifyAdapter({
     bodyLimit: 64 * 1024,
     requestTimeout: 15_000,
+    trustProxy: runtime.trustedProxy,
     logger: {
       level: 'warn',
       serializers: {
@@ -38,6 +44,28 @@ export async function createApp() {
   const app = await NestFactory.create<NestFastifyApplication>(AppModule, adapter, {
     logger: false,
   });
+  await app.register(fastifyCookie);
+  adapter.getInstance().addHook('onRequest', async (req, reply) => {
+    reply.header('X-Content-Type-Options', 'nosniff');
+    reply.header('Referrer-Policy', 'no-referrer');
+    reply.header('Cache-Control', 'no-store');
+    if (runtime.config.NODE_ENV === 'production') {
+      reply.header('Strict-Transport-Security', 'max-age=31536000');
+    }
+    if (
+      req.method !== 'GET' &&
+      req.method !== 'HEAD' &&
+      req.headers.origin !== runtime.config.APP_ORIGIN
+    ) {
+      return reply.code(403).send({ statusCode: 403, message: 'Origin is not allowed.' });
+    }
+  });
+  app
+    .getHttpAdapter()
+    .getInstance()
+    .addHook('onClose', async () => {
+      await runtime.db?.$disconnect();
+    });
   app.setGlobalPrefix('api/v1');
   app.enableShutdownHooks();
   return app;

@@ -5,6 +5,8 @@ overrides:
   next>postcss: ^8.5.18
 allowBuilds:
   '@nestjs/core': false
+  '@prisma/engines': true
+  prisma: true
   esbuild: true
   sharp: true
   unrs-resolver: true

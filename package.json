@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "turbo build --filter=@resonate/shared && vitest run",
+    "test": "turbo build --filter=@resonate/shared && pnpm --filter @resonate/api db:generate && vitest run",
     "prepare": "husky"
   },
   "devDependencies": {

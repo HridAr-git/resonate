@@ -1,5 +1,6 @@
 import { apiConfigSchema } from '@resonate/shared';
 import { createApp } from './app';
+import { createRuntime } from './runtime';
 
 async function start() {
   const config = apiConfigSchema.safeParse(process.env);
@@ -11,7 +12,7 @@ async function start() {
     process.exitCode = 1;
     return;
   }
-  const app = await createApp();
+  const app = await createApp(createRuntime(process.env));
   const host = config.data.NODE_ENV === 'development' ? config.data.DEV_BIND_HOST : '127.0.0.1';
   await app.listen(config.data.API_PORT, host);
 }

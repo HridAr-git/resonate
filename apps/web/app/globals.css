@@ -14,6 +14,97 @@
   color-scheme: dark;
 }
 
+.flow {
+  width: min(100% - 40px, 520px);
+  margin: 0 auto;
+  padding: 56px 0;
+}
+
+.flow h1 {
+  font-size: clamp(3rem, 11vw, 4.8rem);
+}
+
+.flow p {
+  color: var(--color-muted);
+}
+
+.flow-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-coral);
+  min-height: 44px;
+}
+
+.flow-form,
+.phone-fields {
+  display: grid;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.phone-fields {
+  margin-top: 0;
+}
+
+.flow label {
+  display: grid;
+  gap: 7px;
+  font-weight: 650;
+}
+
+.flow input,
+.flow select,
+.flow textarea {
+  min-height: 48px;
+  padding: 10px 13px;
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid #63526d;
+  border-radius: 12px;
+  color: var(--color-cream);
+}
+
+.flow :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+}
+
+.flow-button {
+  background: var(--color-coral);
+  color: var(--color-ink);
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 0 21px;
+  font-weight: 750;
+}
+
+.flow button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+}
+
+.flow-actions button {
+  min-height: 44px;
+  color: var(--color-coral);
+}
+
+.flow .flow-error {
+  color: #ffaea4;
+}
+
+.otp-input {
+  letter-spacing: 0.38em;
+  font-variant-numeric: tabular-nums;
+}
+
 body {
   background: var(--color-ink);
   color: var(--color-cream);

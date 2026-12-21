@@ -1,0 +1,85 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OnboardingStatus {
+  PROFILE
+  FACE
+  MUSIC
+  COMPLETE
+}
+
+model User {
+  id               String           @id @db.Uuid
+  onboardingStatus OnboardingStatus @default(PROFILE)
+  createdAt        DateTime         @default(now())
+  phone            PhoneIdentity?
+  sessions         Session[]
+  audit            AuditLog[]
+}
+
+model PhoneIdentity {
+  blindIndex  String   @id
+  ciphertext  String
+  verifiedAt  DateTime @default(now())
+  userId      String   @unique @db.Uuid
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model OtpChallenge {
+  blindIndex  String   @id
+  nonce       String
+  digest      String
+  device      String
+  sentAt      DateTime
+  expiresAt   DateTime
+  attempts    Int      @default(0)
+  strikes     Int      @default(0)
+  lockedUntil DateTime?
+}
+
+model RateEvent {
+  id      BigInt   @id @default(autoincrement())
+  scope   String
+  at      DateTime @default(now())
+
+  @@index([scope, at])
+  @@index([at])
+}
+
+model Session {
+  id            String   @id @db.Uuid
+  userId        String   @db.Uuid
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash     String   @unique
+  deviceHash    String
+  createdAt     DateTime @default(now())
+  lastSeenAt    DateTime @default(now())
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  previous      SpentSession[]
+
+  @@index([userId, revokedAt])
+}
+
+model SpentSession {
+  tokenHash String  @id
+  sessionId String  @db.Uuid
+  session   Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        BigInt   @id @default(autoincrement())
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}

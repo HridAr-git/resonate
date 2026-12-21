@@ -11,6 +11,8 @@ export default tseslint.config(
       '**/.turbo/**',
       '**/next-env.d.ts',
       '**/coverage/**',
+      '**/.local/**',
+      'apps/api/src/generated/**',
     ],
   },
   js.configs.recommended,

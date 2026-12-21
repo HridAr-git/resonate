@@ -1,5 +1,5 @@
 import { appNameSchema } from '@resonate/shared';
-import { AudioLines, ArrowDown, Headphones, Heart, MessagesSquare } from 'lucide-react';
+import { AudioLines, Headphones, Heart, MessagesSquare } from 'lucide-react';
 import { ButtonLink, Pill, PromptCard } from '../components/ui';
 
 const steps = [
@@ -46,9 +46,7 @@ export default function Home() {
               Meet someone on your <em>wavelength.</em>
             </h1>
             <p>One match at a time, built around the music you both love.</p>
-            <ButtonLink href="#how-it-works">
-              See how it works <ArrowDown size={17} aria-hidden="true" />
-            </ButtonLink>
+            <ButtonLink href="/join">Get started</ButtonLink>
           </div>
           <figure className="cover">
             <div className="cover-lines" aria-hidden="true" />
