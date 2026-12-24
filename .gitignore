@@ -14,3 +14,4 @@ test-results/
 .pnpm-store/
 .local/
 apps/api/src/generated/
+/.lighthouseci/

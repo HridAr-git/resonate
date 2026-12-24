@@ -35,12 +35,37 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - run: pnpm pixel:check
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm --filter @resonate/api db:deploy
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm pixel:check --bundle
       - run: pnpm audit --audit-level high
+  pixel-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @resonate/shared build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm --filter @resonate/web build
+      - run: pnpm pixel:e2e
+        env:
+          PIXEL_PRODUCTION: '1'
+      - run: pnpm pixel:e2e --grep 'development gallery'
+      - run: pnpm dlx @lhci/cli@0.15.1 autorun --config=lighthouserc.pixel.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pixel-world-browser
+          path: test-results/
   secrets:
     runs-on: ubuntu-latest
     steps:
@@ -48,4 +73,4 @@ jobs:
         with:
           fetch-depth: 0
       - name: Scan repository history
-        run: docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" zricethezav/gitleaks:v8.30.0 git /repo --redact
+        run: docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" zricethezav/gitleaks:v8.30.0 git /repo --config /repo/.gitleaks.toml --redact

@@ -1,85 +1,107 @@
-import { appNameSchema } from '@resonate/shared';
-import { AudioLines, Headphones, Heart, MessagesSquare } from 'lucide-react';
-import { ButtonLink, Pill, PromptCard } from '../components/ui';
+import Image from 'next/image';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Disc3,
+  Headphones,
+  HeartHandshake,
+  MessagesSquare,
+  Music2,
+} from 'lucide-react';
+import { ButtonLink, PixelHeart } from '../components/ui';
+import { ListeningPreview } from '../components/listening-preview';
+import { PixelScene } from '../src/pixel/scene';
 
 const steps = [
   {
     icon: Headphones,
-    title: 'Bring your music',
-    body: 'Build a taste profile from the artists, albums, and tracks you keep coming back to.',
+    color: 'peach',
+    title: 'Connect your music',
+    body: 'Bring your favorite artists and tracks, or try a sample taste profile.',
   },
   {
-    icon: Heart,
-    title: 'Meet one listener',
-    body: 'See who shares your taste and discover the artists, genres, or songs that brought you together.',
+    icon: HeartHandshake,
+    color: 'lilac',
+    title: 'Find your overlap',
+    body: 'Get to know someone through the songs, genres, and artists you have in common.',
   },
   {
     icon: MessagesSquare,
-    title: 'See if it clicks',
-    body: 'Start with a song. If you both want to keep talking, the conversation stays open.',
+    color: 'butter',
+    title: 'Break the ice',
+    body: 'Start with a song you’d put on a first-date playlist.',
   },
 ];
 
 export default function Home() {
-  const appName = appNameSchema.parse(process.env.APP_NAME);
-
   return (
-    <>
-      <header className="top-bar frame">
-        <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">
-            <AudioLines size={20} />
-          </span>
-          {appName}
-        </a>
-        <a className="top-link" href="#how-it-works">
-          How it works
-        </a>
-      </header>
-      <main id="top" className="frame">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <Pill>
-              <AudioLines size={14} aria-hidden="true" /> Dating through music
-            </Pill>
-            <h1 id="hero-title">
-              Meet someone on your <em>wavelength.</em>
-            </h1>
-            <p>One match at a time, built around the music you both love.</p>
-            <ButtonLink href="/join">Get started</ButtonLink>
+    <main className="frame home">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <div className="hero-kicker">
+            <span className="pixel-heart" aria-hidden="true">
+              <PixelHeart />
+            </span>
+            Dating through music
           </div>
-          <figure className="cover">
-            <div className="cover-lines" aria-hidden="true" />
-            <div className="record" aria-hidden="true">
-              <div className="record-label">
-                <AudioLines size={28} />
-                <span />
-              </div>
-            </div>
-            <PromptCard>
-              <p>The song I’d play on a first date is…</p>
-              <footer>
-                <AudioLines size={15} aria-hidden="true" /> Profile prompt
-              </footer>
-            </PromptCard>
-          </figure>
-        </section>
-        <section className="how" id="how-it-works" aria-labelledby="how-title">
+          <h1 id="hero-title">
+            Good music.
+            <br />
+            <em>Better company.</em>
+          </h1>
+          <p>
+            Meet someone who gets your taste. One connection at a time, starting with the music you
+            both love.
+          </p>
+          <div className="hero-actions">
+            <ButtonLink href="/join" prefetch={false}>
+              Get started <ArrowUpRight size={19} aria-hidden="true" />
+            </ButtonLink>
+            <a className="hero-more" href="#how-it-works">
+              How it works <ArrowDown size={17} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div className="feature">
+          <div className="feature-photo">
+            <Image
+              src="/art/record-shop.webp"
+              alt="Two people smiling as they listen to music together at a record shop"
+              fill
+              priority
+              sizes="(max-width: 767px) 92vw, (max-width: 1230px) 48vw, 560px"
+            />
+          </div>
+          <span className="feature-sticker" aria-hidden="true">
+            <PixelHeart />
+          </span>
+          <span className="feature-note" aria-hidden="true">
+            <Music2 size={22} />
+          </span>
+          <ListeningPreview />
+        </div>
+      </section>
+      <div className="px-stage-band">
+        <PixelScene scene="skyline" slot="landing-skyline" />
+      </div>
+      <section className="how" id="how-it-works" aria-labelledby="how-title">
+        <div className="section-title">
           <h2 id="how-title">How it works</h2>
-          <ol className="steps">
-            {steps.map(({ icon: Icon, title, body }) => (
-              <li key={title}>
-                <Icon size={23} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </main>
-      <footer className="site-footer frame">
-        {appName} <span>·</span> Prototype
-      </footer>
-    </>
+          <Disc3 size={28} aria-hidden="true" />
+        </div>
+        <ol className="steps">
+          {steps.map(({ icon: Icon, title, body, color }) => (
+            <li key={title}>
+              <span className={`step-icon ${color}`}>
+                <Icon size={22} aria-hidden="true" />
+              </span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
   );
 }

@@ -1,0 +1,28 @@
+export const palette = {
+  ink: '#292038',
+  shadow: '#3e3155',
+  plum: '#633f85',
+  violet: '#9467ae',
+  lavender: '#c8b1e6',
+  lilac: '#ece4fb',
+  cream: '#fff5e6',
+  white: '#fffdf8',
+  coral: '#ff936c',
+  terracotta: '#b94e4b',
+  pink: '#f5acd0',
+  blush: '#e4788e',
+  amber: '#d89949',
+  butter: '#ffdc8d',
+  mint: '#a4dcc6',
+  teal: '#3a7778',
+  blue: '#5e76aa',
+  sky: '#b0c9ec',
+  hair: '#502b34',
+  brown: '#8c524a',
+  sand: '#f4be97',
+  bronze: '#be795e',
+  cocoa: '#8a4c3e',
+  gold: '#bb7646',
+} as const;
+
+export type Color = keyof typeof palette;

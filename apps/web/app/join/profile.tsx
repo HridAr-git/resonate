@@ -1,5 +1,8 @@
 'use client';
 
+import { PixelGuide, PixelNotes } from '../../src/pixel/sprite';
+import type { CharacterId, PropId } from '../../src/pixel/catalog';
+
 /* API-owned photo URLs are refreshed while the draft is open. */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
@@ -91,7 +94,23 @@ async function cropFile(file: File, zoom: number) {
   }
 }
 
-export function ProfileFlow({ onComplete }: { onComplete: (status: OnboardingStatus) => void }) {
+const pixelSteps: { character: CharacterId; prop: PropId }[] = [
+  { character: 'mira', prop: 'name-tag' },
+  { character: 'sol', prop: 'cake' },
+  { character: 'emi', prop: 'heart' },
+  { character: 'rin', prop: 'map' },
+  { character: 'navi', prop: 'camera' },
+  { character: 'noa', prop: 'mic' },
+  { character: 'zai', prop: 'letter' },
+];
+
+export function ProfileFlow({
+  onComplete,
+  celebrate = false,
+}: {
+  onComplete: (status: OnboardingStatus) => void;
+  celebrate?: boolean;
+}) {
   const [draft, setDraft] = useState<Draft>();
   const [data, setData] = useState<ProfileData>({});
   const [birthDate, setBirthDate] = useState('');
@@ -337,7 +356,7 @@ export function ProfileFlow({ onComplete }: { onComplete: (status: OnboardingSta
             />{' '}
             Show on my profile
           </label>
-          <fieldset>
+          <fieldset className="preference-chips">
             <legend>Who do you want to meet?</legend>
             {genders.map((gender) => (
               <label className="flow-check" key={gender}>
@@ -703,6 +722,7 @@ export function ProfileFlow({ onComplete }: { onComplete: (status: OnboardingSta
               Save and finish later
             </button>
           </div>
+          <PixelNotes position={step + 1} count={titles.length} />
           <progress
             className="flow-progress"
             max={titles.length}
@@ -710,6 +730,15 @@ export function ProfileFlow({ onComplete }: { onComplete: (status: OnboardingSta
             aria-label={`Profile step ${step + 1} of ${titles.length}`}
           />
           <h1>{titles[step]}</h1>
+          {pixelSteps[step] && (
+            <PixelGuide
+              key={step}
+              slot={`profile-step-${step + 1}`}
+              {...pixelSteps[step]}
+              anim={step === 0 && celebrate ? 'cheer' : 'wave'}
+              transition
+            />
+          )}
           <form
             className="flow-form"
             onSubmit={(event) => {

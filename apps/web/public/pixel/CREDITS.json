@@ -1,0 +1,62 @@
+[
+  {
+    "file": "fonts/pixelify-sans-latin-400.woff2",
+    "author": "The Pixelify Sans Project Authors",
+    "source": "https://github.com/google/fonts/tree/main/ofl/pixelifysans",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "file": "characters/mira-3a894cb061f1.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  },
+  {
+    "file": "characters/sol-531a088c7c3d.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  },
+  {
+    "file": "characters/rin-c0417be06032.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  },
+  {
+    "file": "characters/june-5db0b1b2d492.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  },
+  {
+    "file": "characters/navi-38256c8f15e0.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  },
+  {
+    "file": "characters/noa-174b848743b2.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  },
+  {
+    "file": "characters/zai-d878069079f4.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  },
+  {
+    "file": "characters/emi-dbf35bbef5cf.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  },
+  {
+    "file": "props/objects-9d9b063cb121.png",
+    "author": "Resonate",
+    "source": "tools/sprites/generate-placeholder-sprites.ts",
+    "license": "Original project artwork"
+  }
+]

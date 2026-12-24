@@ -6,7 +6,7 @@
     "build": "node --env-file-if-exists=../../.env node_modules/next/dist/bin/next build",
     "dev": "node --env-file-if-exists=../../.env scripts/dev.mjs",
     "start": "node --env-file-if-exists=../../.env node_modules/next/dist/bin/next start --hostname 127.0.0.1",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
     "@aws-amplify/ui-react-liveness": "^3.7.1",
@@ -18,10 +18,13 @@
     "lucide-react": "^0.577.0",
     "next": "^15.5.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
+    "@fontsource/pixelify-sans": "^5.2.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "postcss": "^8.5.0",

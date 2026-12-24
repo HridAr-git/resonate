@@ -1,0 +1,861 @@
+{
+  "characters": [
+    {
+      "id": "mira",
+      "name": "Mira",
+      "image": "/pixel/characters/mira-3a894cb061f1.png",
+      "frameSize": 32,
+      "columns": 8,
+      "paletteTags": [
+        "coral",
+        "plum"
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "hitbox": [
+        6,
+        3,
+        20,
+        26
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "dance",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "headbang",
+          "row": 3,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sad",
+          "row": 5,
+          "frames": 4,
+          "fps": 3,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "row": 6,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "think",
+          "row": 7,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "sing",
+          "row": 8,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "row": 9,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "surprised",
+          "row": 10,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "heart-eyes",
+          "row": 11,
+          "frames": 4,
+          "fps": 4,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "sol",
+      "name": "Sol",
+      "image": "/pixel/characters/sol-531a088c7c3d.png",
+      "frameSize": 32,
+      "columns": 8,
+      "paletteTags": [
+        "butter",
+        "teal"
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "hitbox": [
+        6,
+        3,
+        20,
+        26
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "dance",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "headbang",
+          "row": 3,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sad",
+          "row": 5,
+          "frames": 4,
+          "fps": 3,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "row": 6,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "think",
+          "row": 7,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "sing",
+          "row": 8,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "row": 9,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "surprised",
+          "row": 10,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "heart-eyes",
+          "row": 11,
+          "frames": 4,
+          "fps": 4,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "rin",
+      "name": "Rin",
+      "image": "/pixel/characters/rin-c0417be06032.png",
+      "frameSize": 32,
+      "columns": 8,
+      "paletteTags": [
+        "sky",
+        "shadow"
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "hitbox": [
+        6,
+        3,
+        20,
+        26
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "dance",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "headbang",
+          "row": 3,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sad",
+          "row": 5,
+          "frames": 4,
+          "fps": 3,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "row": 6,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "think",
+          "row": 7,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "sing",
+          "row": 8,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "row": 9,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "surprised",
+          "row": 10,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "heart-eyes",
+          "row": 11,
+          "frames": 4,
+          "fps": 4,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "june",
+      "name": "June",
+      "image": "/pixel/characters/june-5db0b1b2d492.png",
+      "frameSize": 32,
+      "columns": 8,
+      "paletteTags": [
+        "pink",
+        "coral"
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "hitbox": [
+        6,
+        3,
+        20,
+        26
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "dance",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "headbang",
+          "row": 3,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sad",
+          "row": 5,
+          "frames": 4,
+          "fps": 3,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "row": 6,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "think",
+          "row": 7,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "sing",
+          "row": 8,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "row": 9,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "surprised",
+          "row": 10,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "heart-eyes",
+          "row": 11,
+          "frames": 4,
+          "fps": 4,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "navi",
+      "name": "Navi",
+      "image": "/pixel/characters/navi-38256c8f15e0.png",
+      "frameSize": 32,
+      "columns": 8,
+      "paletteTags": [
+        "mint",
+        "blue"
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "hitbox": [
+        6,
+        3,
+        20,
+        26
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "dance",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "headbang",
+          "row": 3,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sad",
+          "row": 5,
+          "frames": 4,
+          "fps": 3,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "row": 6,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "think",
+          "row": 7,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "sing",
+          "row": 8,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "row": 9,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "surprised",
+          "row": 10,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "heart-eyes",
+          "row": 11,
+          "frames": 4,
+          "fps": 4,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "noa",
+      "name": "Noa",
+      "image": "/pixel/characters/noa-174b848743b2.png",
+      "frameSize": 32,
+      "columns": 8,
+      "paletteTags": [
+        "cream",
+        "terracotta"
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "hitbox": [
+        6,
+        3,
+        20,
+        26
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "dance",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "headbang",
+          "row": 3,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sad",
+          "row": 5,
+          "frames": 4,
+          "fps": 3,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "row": 6,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "think",
+          "row": 7,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "sing",
+          "row": 8,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "row": 9,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "surprised",
+          "row": 10,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "heart-eyes",
+          "row": 11,
+          "frames": 4,
+          "fps": 4,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "zai",
+      "name": "Zai",
+      "image": "/pixel/characters/zai-d878069079f4.png",
+      "frameSize": 32,
+      "columns": 8,
+      "paletteTags": [
+        "lavender",
+        "plum"
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "hitbox": [
+        6,
+        3,
+        20,
+        26
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "dance",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "headbang",
+          "row": 3,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sad",
+          "row": 5,
+          "frames": 4,
+          "fps": 3,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "row": 6,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "think",
+          "row": 7,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "sing",
+          "row": 8,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "row": 9,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "surprised",
+          "row": 10,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "heart-eyes",
+          "row": 11,
+          "frames": 4,
+          "fps": 4,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "id": "emi",
+      "name": "Emi",
+      "image": "/pixel/characters/emi-dbf35bbef5cf.png",
+      "frameSize": 32,
+      "columns": 8,
+      "paletteTags": [
+        "coral",
+        "lilac"
+      ],
+      "anchor": [
+        16,
+        30
+      ],
+      "hitbox": [
+        6,
+        3,
+        20,
+        26
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "dance",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "headbang",
+          "row": 3,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sad",
+          "row": 5,
+          "frames": 4,
+          "fps": 3,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "row": 6,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "think",
+          "row": 7,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "sing",
+          "row": 8,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "row": 9,
+          "frames": 4,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "surprised",
+          "row": 10,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "heart-eyes",
+          "row": 11,
+          "frames": 4,
+          "fps": 4,
+          "loop": false
+        }
+      ]
+    }
+  ],
+  "propImage": "/pixel/props/objects-9d9b063cb121.png"
+}

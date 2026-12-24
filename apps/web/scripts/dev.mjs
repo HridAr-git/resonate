@@ -8,7 +8,14 @@ if (host !== '127.0.0.1' && host !== '0.0.0.0') {
 
 const next = spawn(
   process.execPath,
-  ['node_modules/next/dist/bin/next', 'dev', '--hostname', host],
+  [
+    'node_modules/next/dist/bin/next',
+    'dev',
+    '--hostname',
+    host,
+    '--port',
+    process.env.PORT ?? '3000',
+  ],
   { stdio: 'inherit' },
 );
 next.on('exit', (code) => {

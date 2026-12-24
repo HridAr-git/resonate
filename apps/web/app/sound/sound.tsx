@@ -15,6 +15,10 @@ import {
 } from '@resonate/shared';
 import { api, json } from '../join/client';
 import { PromptSong } from './prompt-song';
+import { PixelScene } from '../../src/pixel/scene';
+import { PixelGuide, PixelProp, PixelSprite } from '../../src/pixel/sprite';
+import { outfit } from '../../src/pixel/motion';
+import type { CharacterId } from '../../src/pixel/catalog';
 
 const statuses = {
   QUEUED: 'Syncing',
@@ -25,6 +29,13 @@ const statuses = {
 };
 const nothing = { parse: () => undefined };
 type Provider = ReturnType<typeof musicOptionsSchema.parse>[number];
+const playerCast: Record<string, CharacterId> = {
+  DEMO: 'june',
+  SPOTIFY: 'rin',
+  APPLE: 'emi',
+  YOUTUBE: 'sol',
+  LASTFM: 'navi',
+};
 
 export function MusicFlow() {
   const [taste, setTaste] = useState<TasteResponse>();
@@ -67,6 +78,9 @@ export function MusicFlow() {
   }, []);
 
   const syncing = taste?.accounts.some((account) => account.status === 'QUEUED') ?? false;
+  const sampleProvider = providers.find(
+    ({ provider, availability }) => provider === 'DEMO' && availability === 'SAMPLE',
+  );
   useEffect(() => {
     if (!syncing) return;
     const timer = window.setInterval(() => {
@@ -157,9 +171,12 @@ export function MusicFlow() {
       )}
       {notice && <p role="status">{notice}</p>}
       {!loading && !taste && (
-        <a className="button-link" href="/join">
-          Return to setup
-        </a>
+        <>
+          <PixelGuide slot="music-empty" character="noa" prop="ghost" />
+          <a className="button-link" href="/join">
+            Return to setup
+          </a>
+        </>
       )}
       {taste && (
         <>
@@ -169,6 +186,19 @@ export function MusicFlow() {
               <p>{taste.genres.slice(0, 3).join(' · ') || 'Your listening profile'}</p>
               <span>{taste.itemCount} artists and tracks</span>
               {taste.eligible && <strong>Music setup complete</strong>}
+              {taste.genres.length > 0 && (
+                <div className="px-vinyl-wall" aria-hidden="true">
+                  {taste.genres.slice(0, 6).map((genre) => (
+                    <PixelProp key={genre} kind="vinyl" animate />
+                  ))}
+                </div>
+              )}
+              <PixelScene
+                scene="concert"
+                slot="your-sound-concert"
+                character={outfit(taste.genres[0])}
+                crowd={taste.itemCount}
+              />
             </section>
           ) : (
             <p>
@@ -180,39 +210,61 @@ export function MusicFlow() {
             <p>Music setup needs at least {taste.minimum} unique artists and tracks.</p>
           )}
           {syncing && (
-            <p role="status">Your music is syncing. This screen updates when it’s ready.</p>
+            <>
+              <p role="status">Your music is syncing. This screen updates when it’s ready.</p>
+              <PixelGuide slot="music-sync" character="june" anim="walk" prop="note" />
+              <PixelScene scene="shop" slot="music-jukebox" />
+            </>
           )}
-          {providers.some(({ availability }) => availability === 'SAMPLE') && (
-            <label className="sound-sample">
-              Sample taste profile
-              <select
-                value={sample}
-                onChange={(event) => setSample(event.target.value as SampleName)}
+          {sampleProvider && (
+            <div className="sound-sample">
+              <label>
+                Sample taste profile
+                <select
+                  value={sample}
+                  onChange={(event) => setSample(event.target.value as SampleName)}
+                >
+                  {Object.entries(sampleNames).map(([id, name]) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                className="flow-button"
+                disabled={busy}
+                onClick={() => void connect(sampleProvider)}
               >
-                {Object.entries(sampleNames).map(([id, name]) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
+                Use sample taste profile
+              </button>
+            </div>
           )}
           <section className="sound-section" aria-labelledby="music-sources">
             <h2 id="music-sources">Music sources</h2>
             <div className="sound-sources">
               {providers.map((provider) => {
                 const account = taste.accounts.find((item) => item.provider === provider.provider);
+                if (provider.provider === 'DEMO' && !account) return null;
                 return (
                   <article key={provider.provider}>
-                    <div>
-                      <h3>
-                        {providerNames[provider.provider]}
-                        {provider.provider === 'YOUTUBE' && <small>Beta</small>}
-                      </h3>
-                      <p>{account ? statuses[account.status] : provider.detail}</p>
-                      {account?.lastSync && (
-                        <p>Synced {new Date(account.lastSync).toLocaleDateString()}</p>
-                      )}
+                    <div className="px-provider">
+                      <div>
+                        <h3>
+                          {providerNames[provider.provider]}
+                          {provider.provider === 'YOUTUBE' && <small>Beta</small>}
+                        </h3>
+                        <p>{account ? statuses[account.status] : provider.detail}</p>
+                        {account?.lastSync && (
+                          <p>Synced {new Date(account.lastSync).toLocaleDateString()}</p>
+                        )}
+                      </div>
+                      <PixelSprite
+                        character={playerCast[provider.provider] ?? 'mira'}
+                        anim={account?.status === 'QUEUED' ? 'walk' : 'idle'}
+                        scale={1}
+                      />
                     </div>
                     {provider.availability === 'USERNAME' && !account && (
                       <label>
@@ -226,7 +278,8 @@ export function MusicFlow() {
                       </label>
                     )}
                     <div className="flow-actions">
-                      {provider.availability !== 'DISABLED' &&
+                      {provider.provider !== 'DEMO' &&
+                        provider.availability !== 'DISABLED' &&
                         (!account ||
                           account.status === 'REAUTH' ||
                           provider.availability === 'SAMPLE') && (
@@ -240,11 +293,9 @@ export function MusicFlow() {
                           >
                             {account?.status === 'REAUTH'
                               ? 'Reconnect'
-                              : provider.provider === 'DEMO'
-                                ? 'Use sample taste profile'
-                                : provider.provider === 'APPLE'
-                                  ? 'Use Apple Music sample'
-                                  : 'Connect'}
+                              : provider.provider === 'APPLE'
+                                ? 'Use Apple Music sample'
+                                : 'Connect'}
                           </button>
                         )}
                       {account && (

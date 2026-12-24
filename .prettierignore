@@ -6,6 +6,10 @@ dist/
 coverage/
 playwright-report/
 test-results/
+.lighthouseci/
 next-env.d.ts
 .local/
 apps/api/src/generated/
+apps/web/src/pixel/sheets.css
+apps/web/src/pixel/sheets.json
+apps/web/public/pixel/CREDITS.json

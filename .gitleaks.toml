@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "S3 client reads credentials from environment variables"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^apps/api/src/photo-storage\.ts$''']
+regexes = ['''^\s*\? \{ accessKeyId: env\.S3_ACCESS_KEY, secretAccessKey: env\.S3_SECRET_KEY \}\s*$''']

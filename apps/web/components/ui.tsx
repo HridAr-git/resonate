@@ -1,17 +1,18 @@
+import Link from 'next/link';
 import type { ComponentPropsWithoutRef } from 'react';
 
-export function ButtonLink({ className = '', children, ...props }: ComponentPropsWithoutRef<'a'>) {
+export function ButtonLink({
+  className = '',
+  children,
+  ...props
+}: ComponentPropsWithoutRef<typeof Link>) {
   return (
-    <a {...props} className={`button-link ${className}`}>
+    <Link {...props} className={`button-link ${className}`}>
       {children}
-    </a>
+    </Link>
   );
 }
 
-export function Pill({ className = '', ...props }: ComponentPropsWithoutRef<'span'>) {
-  return <span {...props} className={`pill ${className}`} />;
-}
-
-export function PromptCard({ className = '', ...props }: ComponentPropsWithoutRef<'blockquote'>) {
-  return <blockquote {...props} className={`prompt-card ${className}`} />;
+export function PixelHeart() {
+  return <span className="pixel-heart-shape" aria-hidden="true" />;
 }

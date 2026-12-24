@@ -4,6 +4,7 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 const nextConfig = (phase: string): NextConfig => ({
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
   poweredByHeader: false,
+  devIndicators: false,
   async headers() {
     return [
       {
@@ -29,6 +30,10 @@ const nextConfig = (phase: string): NextConfig => ({
         headers: [
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
         ],
+      },
+      {
+        source: '/pixel/:directory(characters|props)/:asset',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },

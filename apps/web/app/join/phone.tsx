@@ -12,6 +12,8 @@ import {
 import { api, json } from './client';
 import { ProfileFlow } from './profile';
 import { MusicFlow } from '../sound/sound';
+import { PixelGuide } from '../../src/pixel/sprite';
+import { usePixelWorld } from '../../src/pixel/world';
 
 type Turnstile = {
   render(
@@ -49,6 +51,9 @@ export function PhoneFlow() {
   const [seconds, setSeconds] = useState(0);
   const [siteKey, setSiteKey] = useState<string | null>(null);
   const [botToken, setBotToken] = useState('');
+  const [otpReaction, setOtpReaction] = useState<'surprised' | 'sad' | 'sleep'>();
+  const [celebrate, setCelebrate] = useState(false);
+  const failedOtp = useRef(0);
   const widget = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string>(null);
   const turnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile;
@@ -64,7 +69,10 @@ export function PhoneFlow() {
       });
     void api('auth/session', viewerSchema)
       .then((viewer) => {
-        if (active) setStage(viewer.onboardingStatus);
+        if (active) {
+          usePixelWorld.getState().useProfile(viewer.id);
+          setStage(viewer.onboardingStatus);
+        }
       })
       .catch(() => {
         if (active) setStage('phone');
@@ -79,6 +87,12 @@ export function PhoneFlow() {
     const timer = window.setTimeout(() => setSeconds(seconds - 1), 1000);
     return () => window.clearTimeout(timer);
   }, [seconds]);
+
+  useEffect(() => {
+    if (otpReaction !== 'surprised') return;
+    const timer = window.setTimeout(() => setOtpReaction('sad'), 550);
+    return () => window.clearTimeout(timer);
+  }, [otpReaction]);
 
   const number = phone.trim().startsWith('+')
     ? phone.trim()
@@ -96,6 +110,8 @@ export function PhoneFlow() {
           viewerSchema,
           json('POST', { phone: number, code }),
         );
+        usePixelWorld.getState().useProfile(viewer.id);
+        setCelebrate(true);
         setStage(viewer.onboardingStatus);
         setCode('');
         setPhone('');
@@ -110,9 +126,15 @@ export function PhoneFlow() {
         );
         setSeconds(result.resendAfter);
         setStage('otp');
+        failedOtp.current = 0;
+        setOtpReaction(undefined);
       }
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Please try again.');
+      if (stage === 'otp' && !resend) {
+        failedOtp.current++;
+        setOtpReaction(failedOtp.current >= 5 ? 'sleep' : 'surprised');
+      }
     } finally {
       if ((stage === 'phone' || resend) && widgetId.current) {
         turnstile()?.reset(widgetId.current);
@@ -125,13 +147,20 @@ export function PhoneFlow() {
   if (stage === 'loading')
     return (
       <main className="flow">
+        <PixelGuide slot="loading" character="june" anim="think" prop="vinyl" />
         <p role="status">Loading…</p>
       </main>
     );
-  if (stage === 'PROFILE') return <ProfileFlow onComplete={setStage} />;
+  if (stage === 'PROFILE') return <ProfileFlow onComplete={setStage} celebrate={celebrate} />;
   if (stage === 'FACE')
     return (
       <main className="flow">
+        <PixelGuide
+          slot="face-ready"
+          character="navi"
+          prop="camera"
+          anim={celebrate ? 'cheer' : 'idle'}
+        />
         <h1>One quick face check.</h1>
         <p>Verify that your profile photos are yours before you connect your music.</p>
         <a className="button-link" href="/join/face">
@@ -147,9 +176,25 @@ export function PhoneFlow() {
         <AudioLines size={20} aria-hidden="true" /> Back to home
       </a>
       <h1>{stage === 'phone' ? 'Start with hello.' : 'Check your texts.'}</h1>
+      {stage === 'phone' ? (
+        <PixelGuide
+          slot="phone"
+          character="mira"
+          anim="wave"
+          prop="phone"
+          message="Hey, what's your number? Nobody else will see it!"
+        />
+      ) : (
+        <PixelGuide
+          slot="otp"
+          character="sol"
+          prop="clock"
+          anim={otpReaction ?? (code ? 'headbang' : 'think')}
+        />
+      )}
       <p>
         {stage === 'phone'
-          ? 'Enter your phone number to get a one-time code.'
+          ? 'Enter your phone number to get a one-time code. Other listeners won’t see it.'
           : 'Enter the six-digit code. In demo mode, it appears in the API terminal.'}
       </p>
       <form className="flow-form" onSubmit={(event) => void submit(event)}>

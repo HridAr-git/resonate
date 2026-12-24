@@ -1,5 +1,8 @@
 'use client';
 
+import { PixelGuide } from '../../../src/pixel/sprite';
+import { usePixelMode } from '../../../src/pixel/world';
+
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -15,6 +18,7 @@ const nothing = { parse: () => undefined };
 type Options = ReturnType<typeof faceOptionsSchema.parse>;
 
 export function FaceFlow() {
+  const pixelMode = usePixelMode();
   const [options, setOptions] = useState<Options>();
   const [attempt, setAttempt] = useState<FaceStart>();
   const [consent, setConsent] = useState(false);
@@ -133,6 +137,13 @@ export function FaceFlow() {
         Back to setup
       </a>
       <h1>{passed ? 'Face check complete.' : 'Let’s make it official.'}</h1>
+      <PixelGuide
+        slot={passed ? 'face-verified' : 'face-scanner'}
+        character="navi"
+        prop={passed ? 'badge' : 'camera'}
+        anim={passed ? 'cheer' : attempt ? 'think' : 'idle'}
+        transition={passed}
+      />
       {passed ? (
         <>
           <p>
@@ -191,9 +202,11 @@ export function FaceFlow() {
           {attempt?.provider === 'DEMO' && (
             <>
               {stream && (
-                <video ref={video} muted playsInline aria-label="Live camera preview">
-                  <track kind="captions" />
-                </video>
+                <div className={pixelMode === 'off' ? undefined : 'px-scanner'}>
+                  <video ref={video} muted playsInline aria-label="Live camera preview">
+                    <track kind="captions" />
+                  </video>
+                </div>
               )}
               <p>Look toward the camera and slowly turn your head. This is a simulated check.</p>
               <button
